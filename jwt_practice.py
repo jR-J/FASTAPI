@@ -18,3 +18,13 @@ def create_login_token(data: dict, expires_delta: timedelta = timedelta(minutes=
     #encode and sign the token
     encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
     return encoded_jwt
+
+
+#decode and verify
+
+def decode_acess_token(token: str) -> dict:
+    try:
+        decode_payload = jwt.decode(token, SECRET_KEY, algorithm=[ALGORITHM])
+        return decode_payload
+
+    except 
